@@ -16,6 +16,7 @@ import (
 	"github.com/hetznercloud/cli/internal/cmd/firewall"
 	"github.com/hetznercloud/cli/internal/cmd/floatingip"
 	"github.com/hetznercloud/cli/internal/cmd/image"
+	"github.com/hetznercloud/cli/internal/cmd/inference"
 	"github.com/hetznercloud/cli/internal/cmd/iso"
 	"github.com/hetznercloud/cli/internal/cmd/loadbalancer"
 	"github.com/hetznercloud/cli/internal/cmd/loadbalancertype"
@@ -58,6 +59,7 @@ func NewRootCommand(s state.State) *cobra.Command {
 		datacenter.NewCommand(s),
 		location.NewCommand(s),
 		iso.NewCommand(s),
+		inference.NewCommand(s),
 		volume.NewCommand(s),
 		network.NewCommand(s),
 		loadbalancer.NewCommand(s),

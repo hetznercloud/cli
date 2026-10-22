@@ -34,6 +34,7 @@ A command-line interface for Hetzner Cloud
 * [hcloud firewall](hcloud_firewall.md)	 - Manage Firewalls
 * [hcloud floating-ip](hcloud_floating-ip.md)	 - Manage Floating IPs
 * [hcloud image](hcloud_image.md)	 - Manage Images
+* [hcloud inference](hcloud_inference.md)	 - [experimental] Manage Inference
 * [hcloud iso](hcloud_iso.md)	 - View ISOs
 * [hcloud load-balancer](hcloud_load-balancer.md)	 - Manage Load Balancers
 * [hcloud load-balancer-type](hcloud_load-balancer-type.md)	 - View Load Balancer Types

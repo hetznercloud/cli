@@ -12,28 +12,31 @@ import (
 )
 
 type Client struct {
-	ActionClient           *MockActionClient
-	CertificateClient      *MockCertificateClient
-	DatacenterClient       *MockDatacenterClient
-	FirewallClient         *MockFirewallClient
-	FloatingIPClient       *MockFloatingIPClient
-	PrimaryIPClient        *MockPrimaryIPClient
-	ImageClient            *MockImageClient
-	LocationClient         *MockLocationClient
-	LoadBalancerClient     *MockLoadBalancerClient
-	LoadBalancerTypeClient *MockLoadBalancerTypeClient
-	NetworkClient          *MockNetworkClient
-	ServerClient           *MockServerClient
-	ServerTypeClient       *MockServerTypeClient
-	SSHKeyClient           *MockSSHKeyClient
-	VolumeClient           *MockVolumeClient
-	ISOClient              *MockISOClient
-	PlacementGroupClient   *MockPlacementGroupClient
-	RDNSClient             *MockRDNSClient
-	PricingClient          *MockPricingClient
-	StorageBoxClient       *MockStorageBoxClient
-	StorageBoxTypeClient   *MockStorageBoxTypeClient
-	ZoneClient             *MockZoneClient
+	ActionClient             *MockActionClient
+	CertificateClient        *MockCertificateClient
+	DatacenterClient         *MockDatacenterClient
+	FirewallClient           *MockFirewallClient
+	FloatingIPClient         *MockFloatingIPClient
+	PrimaryIPClient          *MockPrimaryIPClient
+	InferenceTokenClient     *MockInferenceTokenClient
+	InferenceTokenTypeClient *MockInferenceTokenTypeClient
+	InferenceModelClient     *MockInferenceModelClient
+	ImageClient              *MockImageClient
+	LocationClient           *MockLocationClient
+	LoadBalancerClient       *MockLoadBalancerClient
+	LoadBalancerTypeClient   *MockLoadBalancerTypeClient
+	NetworkClient            *MockNetworkClient
+	ServerClient             *MockServerClient
+	ServerTypeClient         *MockServerTypeClient
+	SSHKeyClient             *MockSSHKeyClient
+	VolumeClient             *MockVolumeClient
+	ISOClient                *MockISOClient
+	PlacementGroupClient     *MockPlacementGroupClient
+	RDNSClient               *MockRDNSClient
+	PricingClient            *MockPricingClient
+	StorageBoxClient         *MockStorageBoxClient
+	StorageBoxTypeClient     *MockStorageBoxTypeClient
+	ZoneClient               *MockZoneClient
 }
 
 func NewMockClient(ctrl *gomock.Controller) *Client {
@@ -44,28 +47,31 @@ func NewMockClient(ctrl *gomock.Controller) *Client {
 	primaryIPClient.EXPECT().Names(gomock.Any(), gomock.Any(), gomock.Any()).AnyTimes()
 
 	return &Client{
-		ActionClient:           NewMockActionClient(ctrl),
-		CertificateClient:      NewMockCertificateClient(ctrl),
-		DatacenterClient:       NewMockDatacenterClient(ctrl),
-		FirewallClient:         NewMockFirewallClient(ctrl),
-		FloatingIPClient:       NewMockFloatingIPClient(ctrl),
-		PrimaryIPClient:        primaryIPClient,
-		ImageClient:            NewMockImageClient(ctrl),
-		LocationClient:         NewMockLocationClient(ctrl),
-		LoadBalancerClient:     NewMockLoadBalancerClient(ctrl),
-		LoadBalancerTypeClient: NewMockLoadBalancerTypeClient(ctrl),
-		NetworkClient:          NewMockNetworkClient(ctrl),
-		ServerClient:           NewMockServerClient(ctrl),
-		ServerTypeClient:       NewMockServerTypeClient(ctrl),
-		SSHKeyClient:           NewMockSSHKeyClient(ctrl),
-		VolumeClient:           NewMockVolumeClient(ctrl),
-		ISOClient:              NewMockISOClient(ctrl),
-		PlacementGroupClient:   NewMockPlacementGroupClient(ctrl),
-		RDNSClient:             NewMockRDNSClient(ctrl),
-		PricingClient:          NewMockPricingClient(ctrl),
-		StorageBoxClient:       NewMockStorageBoxClient(ctrl),
-		StorageBoxTypeClient:   NewMockStorageBoxTypeClient(ctrl),
-		ZoneClient:             NewMockZoneClient(ctrl),
+		ActionClient:             NewMockActionClient(ctrl),
+		CertificateClient:        NewMockCertificateClient(ctrl),
+		DatacenterClient:         NewMockDatacenterClient(ctrl),
+		FirewallClient:           NewMockFirewallClient(ctrl),
+		FloatingIPClient:         NewMockFloatingIPClient(ctrl),
+		PrimaryIPClient:          primaryIPClient,
+		InferenceModelClient:     NewMockInferenceModelClient(ctrl),
+		InferenceTokenClient:     NewMockInferenceTokenClient(ctrl),
+		InferenceTokenTypeClient: NewMockInferenceTokenTypeClient(ctrl),
+		ImageClient:              NewMockImageClient(ctrl),
+		LocationClient:           NewMockLocationClient(ctrl),
+		LoadBalancerClient:       NewMockLoadBalancerClient(ctrl),
+		LoadBalancerTypeClient:   NewMockLoadBalancerTypeClient(ctrl),
+		NetworkClient:            NewMockNetworkClient(ctrl),
+		ServerClient:             NewMockServerClient(ctrl),
+		ServerTypeClient:         NewMockServerTypeClient(ctrl),
+		SSHKeyClient:             NewMockSSHKeyClient(ctrl),
+		VolumeClient:             NewMockVolumeClient(ctrl),
+		ISOClient:                NewMockISOClient(ctrl),
+		PlacementGroupClient:     NewMockPlacementGroupClient(ctrl),
+		RDNSClient:               NewMockRDNSClient(ctrl),
+		PricingClient:            NewMockPricingClient(ctrl),
+		StorageBoxClient:         NewMockStorageBoxClient(ctrl),
+		StorageBoxTypeClient:     NewMockStorageBoxTypeClient(ctrl),
+		ZoneClient:               NewMockZoneClient(ctrl),
 	}
 }
 
@@ -91,6 +97,18 @@ func (c *Client) FloatingIP() hcapi2.FloatingIPClient {
 
 func (c *Client) PrimaryIP() hcapi2.PrimaryIPClient {
 	return c.PrimaryIPClient
+}
+
+func (c *Client) InferenceModel() hcapi2.InferenceModelClient {
+	return c.InferenceModelClient
+}
+
+func (c *Client) InferenceToken() hcapi2.InferenceTokenClient {
+	return c.InferenceTokenClient
+}
+
+func (c *Client) InferenceTokenType() hcapi2.InferenceTokenTypeClient {
+	return c.InferenceTokenTypeClient
 }
 
 func (c *Client) Image() hcapi2.ImageClient {
