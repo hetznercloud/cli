@@ -241,6 +241,15 @@ var (
 		nil,
 	)
 
+	OptionSortInferenceToken = newOpt(
+		"sort.inference-token",
+		"Default sorting for Inference Token resource",
+		[]string{"id:asc"},
+		(DefaultPreferenceFlags&^OptionFlagPFlag)|OptionFlagSlice|OptionFlagHidden,
+		nil,
+		nil,
+	)
+
 	OptionSortLoadBalancer = newOpt(
 		"sort.load-balancer",
 		"Default sorting for Load Balancer resource",

@@ -25,6 +25,9 @@ type Client interface {
 	Certificate() CertificateClient
 	LoadBalancer() LoadBalancerClient
 	LoadBalancerType() LoadBalancerTypeClient
+	InferenceModel() InferenceModelClient
+	InferenceToken() InferenceTokenClient
+	InferenceTokenType() InferenceTokenTypeClient
 	ISO() ISOClient
 	PlacementGroup() PlacementGroupClient
 	RDNS() RDNSClient
@@ -39,28 +42,31 @@ type Client interface {
 }
 
 type clientCache struct {
-	actionClient           ActionClient
-	certificateClient      CertificateClient
-	datacenterClient       DatacenterClient
-	serverClient           ServerClient
-	serverTypeClient       ServerTypeClient
-	locationClient         LocationClient
-	loadBalancerClient     LoadBalancerClient
-	loadBalancerTypeClient LoadBalancerTypeClient
-	networkClient          NetworkClient
-	firewallClient         FirewallClient
-	floatingIPClient       FloatingIPClient
-	imageClient            ImageClient
-	isoClient              ISOClient
-	sshKeyClient           SSHKeyClient
-	volumeClient           VolumeClient
-	placementGroupClient   PlacementGroupClient
-	rdnsClient             RDNSClient
-	primaryIPClient        PrimaryIPClient
-	pricingClient          PricingClient
-	storageBoxClient       StorageBoxClient
-	storageBoxTypeClient   StorageBoxTypeClient
-	zoneClient             ZoneClient
+	actionClient             ActionClient
+	certificateClient        CertificateClient
+	datacenterClient         DatacenterClient
+	serverClient             ServerClient
+	serverTypeClient         ServerTypeClient
+	locationClient           LocationClient
+	loadBalancerClient       LoadBalancerClient
+	loadBalancerTypeClient   LoadBalancerTypeClient
+	networkClient            NetworkClient
+	firewallClient           FirewallClient
+	floatingIPClient         FloatingIPClient
+	inferenceTokenClient     InferenceTokenClient
+	inferenceTokenTypeClient InferenceTokenTypeClient
+	inferenceModelClient     InferenceModelClient
+	imageClient              ImageClient
+	isoClient                ISOClient
+	sshKeyClient             SSHKeyClient
+	volumeClient             VolumeClient
+	placementGroupClient     PlacementGroupClient
+	rdnsClient               RDNSClient
+	primaryIPClient          PrimaryIPClient
+	pricingClient            PricingClient
+	storageBoxClient         StorageBoxClient
+	storageBoxTypeClient     StorageBoxTypeClient
+	zoneClient               ZoneClient
 }
 
 type client struct {
@@ -161,6 +167,33 @@ func (c *client) Image() ImageClient {
 	}
 	defer c.mu.Unlock()
 	return c.cache.imageClient
+}
+
+func (c *client) InferenceToken() InferenceTokenClient {
+	c.mu.Lock()
+	if c.cache.inferenceTokenClient == nil {
+		c.cache.inferenceTokenClient = NewInferenceTokenClient(&c.client.InferenceToken)
+	}
+	defer c.mu.Unlock()
+	return c.cache.inferenceTokenClient
+}
+
+func (c *client) InferenceTokenType() InferenceTokenTypeClient {
+	c.mu.Lock()
+	if c.cache.inferenceTokenTypeClient == nil {
+		c.cache.inferenceTokenTypeClient = NewInferenceTokenTypeClient(&c.client.InferenceTokenType)
+	}
+	defer c.mu.Unlock()
+	return c.cache.inferenceTokenTypeClient
+}
+
+func (c *client) InferenceModel() InferenceModelClient {
+	c.mu.Lock()
+	if c.cache.inferenceModelClient == nil {
+		c.cache.inferenceModelClient = NewInferenceModelClient(&c.client.InferenceModel)
+	}
+	defer c.mu.Unlock()
+	return c.cache.inferenceModelClient
 }
 
 func (c *client) ISO() ISOClient {

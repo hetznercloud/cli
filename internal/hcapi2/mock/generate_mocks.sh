@@ -5,6 +5,9 @@ ActionClient,\
 CertificateClient,\
 DatacenterClient,\
 ImageClient,\
+InferenceModelClient,\
+InferenceTokenClient,\
+InferenceTokenTypeClient,\
 ISOClient,\
 FirewallClient,\
 FloatingIPClient,\
