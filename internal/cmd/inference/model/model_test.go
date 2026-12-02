@@ -1,3 +1,3 @@
 package model_test
 
-const ExperimentalWarning = "Warning: Inference support is experimental. Use --no-experimental-warnings to suppress this warning.\n"
+const ExperimentalWarning = "Warning: Support for the Inference API is experimental. Use --no-experimental-warnings to suppress this warning.\n"

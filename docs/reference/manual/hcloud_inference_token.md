@@ -6,7 +6,7 @@
 
 Manage Inference Tokens
 
-Experimental: Inference support is experimental, breaking changes may occur within minor releases.
+Experimental: Support for the Inference API is experimental, breaking changes may occur within minor releases.
 See https://github.com/hetznercloud/cli/issues/1560 for more details.
 
 
