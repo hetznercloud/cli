@@ -8,9 +8,7 @@ env:
 
 jobs:
   notarize:
-    if: >
-      github.head_ref == 'releaser-pleaser--branches--main' &&
-      github.event.pull_request.head.repo.full_name == 'hetznercloud/cli'
+    if: github.head_ref == 'releaser-pleaser--branches--main'
 
     runs-on: ubuntu-latest
     steps:
