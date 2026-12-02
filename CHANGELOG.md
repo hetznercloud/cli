@@ -1,5 +1,23 @@
 # Changelog
 
+## [v1.72.0](https://github.com/hetznercloud/cli/releases/tag/v1.72.0)
+
+[Compare to previous version](https://github.com/hetznercloud/cli/compare/v1.71.0...v1.72.0)
+
+### New Inference API
+
+The new [Hetzner Inference management API](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) is now generally available. It provides endpoints for creating and managing Inference Tokens and listing available models.
+
+To use the Hetzner Inference API itself, you must use `inference.hetzner.com` as explained in the article [Getting started with the Inference API](https://docs.hetzner.com/ai/inference-api/getting-started/quickstart/#step-2-store-the-inference-token).
+
+Support for the Inference management API in the hcloud CLI is released as experimental, see the [experimental tracking issue](https://github.com/hetznercloud/cli/issues/1560) for details.
+
+More information can be found in the [changelog](https://docs.hetzner.cloud/changelog#2026-12-01-inference-api).
+
+### Features
+
+- add experimental support for the Inference API (#1561) ([4ee4524](https://github.com/hetznercloud/cli/commit/4ee4524a1cbe31a36b075b3de7713253e1badcc5))
+
 ## [v1.71.0](https://github.com/hetznercloud/cli/releases/tag/v1.71.0)
 
 [Compare to previous version](https://github.com/hetznercloud/cli/compare/v1.70.2...v1.71.0)
