@@ -277,6 +277,15 @@ var (
 		nil,
 	)
 
+	OptionSortNetwork = newOpt(
+		"sort.network",
+		"Default sorting for Network resource",
+		[]string{"id:asc"},
+		(DefaultPreferenceFlags&^OptionFlagPFlag)|OptionFlagSlice|OptionFlagHidden,
+		nil,
+		nil,
+	)
+
 	OptionSortNetworkMember = newOpt(
 		"sort.network.member",
 		"Default sorting for Network Member resource",
