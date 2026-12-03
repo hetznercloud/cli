@@ -63,7 +63,7 @@ var ScreenshotCmd = base.Cmd{
 
 		if !toStdout && !overwrite {
 			firstOutput := output
-			if isWatch {
+			if isWatch && !overwrite {
 				firstOutput = util.IndexedFilePath(output, 1)
 			}
 			if _, err := os.Stat(firstOutput); err == nil {
@@ -167,7 +167,13 @@ func watchScreenshots(
 			return err
 		}
 
-		path := util.IndexedFilePath(output, idx)
+		path := output
+
+		// If overwrite is enabled the user surely does not want to have indexed paths.
+		if !overwrite {
+			path = util.IndexedFilePath(output, idx)
+		}
+
 		if err := writeScreenshotFile(path, buf.Bytes(), overwrite); err != nil {
 			return err
 		}
