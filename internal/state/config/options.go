@@ -250,6 +250,15 @@ var (
 		nil,
 	)
 
+	OptionSortISO = newOpt(
+		"sort.iso",
+		"Default sorting for ISO resource",
+		[]string{"id:asc"},
+		(DefaultPreferenceFlags&^OptionFlagPFlag)|OptionFlagSlice|OptionFlagHidden,
+		nil,
+		nil,
+	)
+
 	OptionSortLoadBalancer = newOpt(
 		"sort.load-balancer",
 		"Default sorting for Load Balancer resource",
@@ -298,6 +307,15 @@ var (
 	OptionSortServer = newOpt(
 		"sort.server",
 		"Default sorting for Server resource",
+		[]string{"id:asc"},
+		(DefaultPreferenceFlags&^OptionFlagPFlag)|OptionFlagSlice|OptionFlagHidden,
+		nil,
+		nil,
+	)
+
+	OptionSortServerType = newOpt(
+		"sort.server-type",
+		"Default sorting for Server Type resource",
 		[]string{"id:asc"},
 		(DefaultPreferenceFlags&^OptionFlagPFlag)|OptionFlagSlice|OptionFlagHidden,
 		nil,
