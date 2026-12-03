@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.72.1](https://github.com/hetznercloud/cli/releases/tag/v1.72.1)
+
+[Compare to previous version](https://github.com/hetznercloud/cli/compare/v1.72.0...v1.72.1)
+
+### Bug Fixes
+
+- **server**: no indexed path for screenshots with watch and overwrite (#1563) ([62a83bd](https://github.com/hetznercloud/cli/commit/62a83bd179049f29df5c9f394eff0f8c31c213ae))
+
 ## [v1.72.0](https://github.com/hetznercloud/cli/releases/tag/v1.72.0)
 
 [Compare to previous version](https://github.com/hetznercloud/cli/compare/v1.71.0...v1.72.0)
