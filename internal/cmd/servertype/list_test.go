@@ -32,7 +32,7 @@ func TestList(t *testing.T) {
 			gomock.Any(),
 			hcloud.ServerTypeListOpts{
 				ListOpts: hcloud.ListOpts{PerPage: 50},
-				Sort:     nil, // Server Types do not support sorting
+				Sort:     []string{"id:asc"},
 			},
 		).
 		Return([]*hcloud.ServerType{
@@ -79,7 +79,7 @@ func TestListColumnDeprecated(t *testing.T) {
 			gomock.Any(),
 			hcloud.ServerTypeListOpts{
 				ListOpts: hcloud.ListOpts{PerPage: 50},
-				Sort:     nil, // Server Types do not support sorting
+				Sort:     []string{"id:asc"},
 			},
 		).
 		Return([]*hcloud.ServerType{
