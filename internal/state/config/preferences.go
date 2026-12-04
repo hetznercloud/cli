@@ -84,16 +84,26 @@ func (p Preferences) merge(v *viper.Viper) error {
 	if err := p.Validate(); err != nil {
 		return err
 	}
-	m := make(map[string]any)
-	for k, v := range p {
-		m[strings.ReplaceAll(k, "_", "-")] = v
-	}
 	var buf bytes.Buffer
-	err := toml.NewEncoder(&buf).Encode(m)
+	err := toml.NewEncoder(&buf).Encode(toOptionKeys(p))
 	if err != nil {
 		return err
 	}
 	return v.MergeConfig(&buf)
+}
+
+// toOptionKeys returns a copy of m in which underscores in the keys are replaced
+// with dashes, at every level of nesting, so that the keys match the option names
+// (e.g. "sort.load_balancer" becomes "sort.load-balancer").
+func toOptionKeys(m map[string]any) map[string]any {
+	res := make(map[string]any, len(m))
+	for k, v := range m {
+		if nested, ok := v.(map[string]any); ok {
+			v = toOptionKeys(nested)
+		}
+		res[strings.ReplaceAll(k, "_", "-")] = v
+	}
+	return res
 }
 
 func validate(m map[string]any, prefix string) error {
