@@ -29,7 +29,7 @@ func TestList(t *testing.T) {
 					PerPage:       50,
 					LabelSelector: "foo=bar",
 				},
-				Sort: nil, // Networks do not support sorting
+				Sort: []string{"id:asc"},
 			},
 		).
 		Return([]*hcloud.Network{

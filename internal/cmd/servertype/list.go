@@ -11,6 +11,7 @@ import (
 	"github.com/hetznercloud/cli/internal/cmd/output"
 	"github.com/hetznercloud/cli/internal/hcapi2"
 	"github.com/hetznercloud/cli/internal/state"
+	"github.com/hetznercloud/cli/internal/state/config"
 	"github.com/hetznercloud/hcloud-go/v2/hcloud"
 	"github.com/hetznercloud/hcloud-go/v2/hcloud/schema"
 )
@@ -19,7 +20,7 @@ var ListCmd = &base.ListCmd[*hcloud.ServerType, schema.ServerType]{
 	ResourceNamePlural: "Server Types",
 	JSONKeyGetByName:   "server_types",
 	DefaultColumns:     []string{"id", "name", "cores", "cpu_type", "architecture", "memory", "disk", "location"},
-	SortOption:         nil, // Server Types do not support sorting
+	SortOption:         config.OptionSortServerType,
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.ServerType, error) {
 		opts := hcloud.ServerTypeListOpts{ListOpts: listOpts}

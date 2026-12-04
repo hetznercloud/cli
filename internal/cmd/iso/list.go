@@ -13,6 +13,7 @@ import (
 	"github.com/hetznercloud/cli/internal/cmd/output"
 	"github.com/hetznercloud/cli/internal/hcapi2"
 	"github.com/hetznercloud/cli/internal/state"
+	"github.com/hetznercloud/cli/internal/state/config"
 	"github.com/hetznercloud/hcloud-go/v2/hcloud"
 	"github.com/hetznercloud/hcloud-go/v2/hcloud/schema"
 )
@@ -21,7 +22,7 @@ var ListCmd = &base.ListCmd[*hcloud.ISO, schema.ISO]{
 	ResourceNamePlural: "ISOs",
 	JSONKeyGetByName:   "isos",
 	DefaultColumns:     []string{"id", "name", "description", "type", "architecture"},
-	SortOption:         nil, // ISOs does not support sorting
+	SortOption:         config.OptionSortISO,
 
 	AdditionalFlags: func(cmd *cobra.Command, _ hcapi2.Client) {
 		cmd.Flags().StringSlice("architecture", []string{}, "Only show Images of given architecture: x86|arm")
