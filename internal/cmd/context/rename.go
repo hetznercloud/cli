@@ -1,7 +1,9 @@
 package context
 
 import (
+	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -31,6 +33,9 @@ func runRename(s state.State, _ *cobra.Command, args []string) error {
 	context := config.ContextByName(cfg, originalName)
 	if context == nil {
 		return fmt.Errorf("context not found: %v", originalName)
+	}
+	if strings.TrimSpace(newName) == "" {
+		return errors.New("invalid name")
 	}
 	isActive := cfg.ActiveContext() == context
 	if config.ContextByName(cfg, newName) != nil {
