@@ -46,3 +46,29 @@ func TestOptionFlagParsing(t *testing.T) {
 	require.NoError(t, err)
 	assert.True(t, val)
 }
+
+func TestNestedPreferenceWithDash(t *testing.T) {
+	// "hcloud config set sort.load-balancer" stores the key as load_balancer
+	// in a nested table, and it has to be found under its option name again.
+	cfg := config.New()
+	err := cfg.Read([]byte(`active_context = "test_context"
+
+[preferences.sort]
+  load_balancer = ["name:desc"]
+
+[[contexts]]
+  name = "test_context"
+  token = "super secret token"
+  [contexts.preferences.sort]
+    floating_ip = ["created:asc"]
+`))
+	require.NoError(t, err)
+
+	lbSort, err := config.OptionSortLoadBalancer.Get(cfg)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"name:desc"}, lbSort)
+
+	fipSort, err := config.OptionSortFloatingIP.Get(cfg)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"created:asc"}, fipSort)
+}
