@@ -77,6 +77,20 @@ token = "super secret token"
 			err:    "context with name my-other-context already exists",
 			expErr: "Error: context with name my-other-context already exists\n",
 		},
+		{
+			name:   "rename to empty name",
+			args:   []string{"my-context", ""},
+			config: testConfig,
+			err:    "context name must not be empty",
+			expErr: "Error: context name must not be empty\n",
+		},
+		{
+			name:   "rename to whitespace-only name",
+			args:   []string{"my-context", " \t "},
+			config: testConfig,
+			err:    "context name must not be empty",
+			expErr: "Error: context name must not be empty\n",
+		},
 	}
 
 	for _, tt := range testCases {
