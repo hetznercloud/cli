@@ -27,7 +27,7 @@ func TestList(t *testing.T) {
 			gomock.Any(),
 			hcloud.LoadBalancerTypeListOpts{
 				ListOpts: hcloud.ListOpts{PerPage: 50},
-				Sort:     nil, // Load Balancer Types do not support sorting
+				Sort:     []string{"id:asc"},
 			},
 		).
 		Return([]*hcloud.LoadBalancerType{
