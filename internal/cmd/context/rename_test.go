@@ -81,15 +81,15 @@ token = "super secret token"
 			name:   "rename to empty name",
 			args:   []string{"my-context", ""},
 			config: testConfig,
-			err:    "invalid name",
-			expErr: "Error: invalid name\n",
+			err:    "context name must not be empty",
+			expErr: "Error: context name must not be empty\n",
 		},
 		{
 			name:   "rename to whitespace-only name",
 			args:   []string{"my-context", " \t "},
 			config: testConfig,
-			err:    "invalid name",
-			expErr: "Error: invalid name\n",
+			err:    "context name must not be empty",
+			expErr: "Error: context name must not be empty\n",
 		},
 	}
 

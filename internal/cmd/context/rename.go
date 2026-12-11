@@ -35,7 +35,7 @@ func runRename(s state.State, _ *cobra.Command, args []string) error {
 		return fmt.Errorf("context not found: %v", originalName)
 	}
 	if strings.TrimSpace(newName) == "" {
-		return errors.New("invalid name")
+		return errors.New("context name must not be empty")
 	}
 	isActive := cfg.ActiveContext() == context
 	if config.ContextByName(cfg, newName) != nil {
