@@ -1,5 +1,15 @@
 # Changelog
 
+## [v1.72.2](https://github.com/hetznercloud/cli/releases/tag/v1.72.2)
+
+[Compare to previous version](https://github.com/hetznercloud/cli/compare/v1.72.1...v1.72.2)
+
+### Bug Fixes
+
+- **server-type,iso,network**: allow sorting in list (#1565) ([d22d2c2](https://github.com/hetznercloud/cli/commit/d22d2c2e48e92645956400da63b30e9c0276fc30))
+- **config**: apply nested preferences whose names contain a dash (#1566) ([4c5cf6a](https://github.com/hetznercloud/cli/commit/4c5cf6ab857539c4f7a4b5082aaa706cce19d17d))
+- **context**: reject empty names in context rename (#1568) ([a43db03](https://github.com/hetznercloud/cli/commit/a43db03170ed27d2ff1c866c1b171162ad4fe2b8))
+
 ## [v1.72.1](https://github.com/hetznercloud/cli/releases/tag/v1.72.1)
 
 [Compare to previous version](https://github.com/hetznercloud/cli/compare/v1.72.0...v1.72.1)
