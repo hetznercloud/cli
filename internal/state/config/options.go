@@ -268,6 +268,15 @@ var (
 		nil,
 	)
 
+	OptionSortLoadBalancerType = newOpt(
+		"sort.load-balancer-type",
+		"Default sorting for Load Balancer Type resource",
+		[]string{"id:asc"},
+		(DefaultPreferenceFlags&^OptionFlagPFlag)|OptionFlagSlice|OptionFlagHidden,
+		nil,
+		nil,
+	)
+
 	OptionSortLocation = newOpt(
 		"sort.location",
 		"Default sorting for Location resource",
