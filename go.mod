@@ -14,7 +14,7 @@ require (
 	github.com/guptarohit/asciigraph v0.10.0
 	github.com/hetznercloud/hcloud-go/v2 v2.54.0
 	github.com/jedib0t/go-pretty/v6 v6.9.4
-	github.com/spf13/cast v1.10.0
+	github.com/spf13/cast v1.11.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
