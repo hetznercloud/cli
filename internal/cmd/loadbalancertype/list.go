@@ -18,6 +18,7 @@ var ListCmd = base.ListCmd[*hcloud.LoadBalancerType, schema.LoadBalancerType]{
 	JSONKeyGetByName:   "load_balancer_types",
 	DefaultColumns:     []string{"id", "name", "description", "max_services", "max_connections", "max_targets"},
 	SortOption:         config.OptionSortLoadBalancerType,
+	SortFields:         []string{"id", "name", "max_connections", "max_services", "max_targets", "max_assigned_certificates"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.LoadBalancerType, error) {
 		opts := hcloud.LoadBalancerTypeListOpts{ListOpts: listOpts}

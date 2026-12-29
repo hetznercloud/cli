@@ -21,6 +21,7 @@ var ListCmd = &base.ListCmd[*hcloud.LoadBalancer, schema.LoadBalancer]{
 	JSONKeyGetByName:   "load_balancers",
 	DefaultColumns:     []string{"id", "name", "health", "ipv4", "ipv6", "type", "location", "network_zone", "age"},
 	SortOption:         config.OptionSortLoadBalancer,
+	SortFields:         []string{"id", "name", "created"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.LoadBalancer, error) {
 		opts := hcloud.LoadBalancerListOpts{ListOpts: listOpts}

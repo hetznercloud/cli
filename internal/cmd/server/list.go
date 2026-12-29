@@ -39,6 +39,7 @@ var ListCmd = &base.ListCmd[*hcloud.Server, schema.Server]{
 	JSONKeyGetByName:   "servers",
 	DefaultColumns:     []string{"id", "name", "status", "ipv4", "ipv6", "private_net", "location", "age"},
 	SortOption:         config.OptionSortServer,
+	SortFields:         []string{"id", "name", "created"},
 
 	AdditionalFlags: func(cmd *cobra.Command, _ hcapi2.Client) {
 		cmd.Flags().StringSlice("status", nil, "Only Servers with one of these statuses are displayed")

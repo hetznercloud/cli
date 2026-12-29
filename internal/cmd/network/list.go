@@ -22,6 +22,7 @@ var ListCmd = &base.ListCmd[*hcloud.Network, schema.Network]{
 	JSONKeyGetByName:   "networks",
 	DefaultColumns:     []string{"id", "name", "ip_range", "servers", "age"},
 	SortOption:         config.OptionSortNetwork,
+	SortFields:         []string{"id", "name", "created"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.Network, error) {
 		opts := hcloud.NetworkListOpts{ListOpts: listOpts}

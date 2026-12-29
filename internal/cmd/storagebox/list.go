@@ -21,6 +21,7 @@ var ListCmd = &base.ListCmd[*hcloud.StorageBox, schema.StorageBox]{
 	JSONKeyGetByName:   "storage_boxes",
 	DefaultColumns:     []string{"id", "name", "username", "server", "type", "size", "location", "age"},
 	SortOption:         config.OptionSortStorageBox,
+	SortFields:         []string{"id", "name", "created", "stats.size", "stats.size_filesystem"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.StorageBox, error) {
 		opts := hcloud.StorageBoxListOpts{ListOpts: listOpts}

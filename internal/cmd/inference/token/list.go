@@ -26,6 +26,7 @@ var ListCmd = base.ListCmd[*hcloud.InferenceToken, schema.InferenceToken]{
 	JSONKeyGetByName:   "inference_tokens",
 	DefaultColumns:     []string{"id", "name", "key_prefix", "token_type", "usage_gross", "cost_cap", "age"},
 	SortOption:         config.OptionSortInferenceToken,
+	SortFields:         []string{"id", "name", "created"},
 
 	AdditionalFlags: func(cmd *cobra.Command, client hcapi2.Client) {
 		cmd.Flags().String("type", "", "List only Inference Tokens with this Type")

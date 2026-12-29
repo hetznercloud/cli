@@ -39,6 +39,7 @@ var ListMembersCmd = &base.ListCmd[*hcloud.NetworkMember, schema.NetworkMember]{
 
 	DefaultColumns: []string{"type", "id", "status", "ip", "alias_ips", "subnet"},
 	SortOption:     config.OptionSortNetworkMember,
+	SortFields:     []string{"id", "type", "status", "ip"},
 
 	ValidArgsFunction: func(client hcapi2.Client) cobra.CompletionFunc {
 		return cmpl.SuggestCandidatesF(client.Network().Names)

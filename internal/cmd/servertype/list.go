@@ -21,6 +21,7 @@ var ListCmd = &base.ListCmd[*hcloud.ServerType, schema.ServerType]{
 	JSONKeyGetByName:   "server_types",
 	DefaultColumns:     []string{"id", "name", "cores", "cpu_type", "architecture", "memory", "disk", "location"},
 	SortOption:         config.OptionSortServerType,
+	SortFields:         []string{"id", "name"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.ServerType, error) {
 		opts := hcloud.ServerTypeListOpts{ListOpts: listOpts}

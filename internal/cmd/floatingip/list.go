@@ -22,6 +22,7 @@ var ListCmd = &base.ListCmd[*hcloud.FloatingIP, schema.FloatingIP]{
 	JSONKeyGetByName:   "floating_ips",
 	DefaultColumns:     []string{"id", "type", "name", "description", "ip", "home", "server", "dns", "age"},
 	SortOption:         config.OptionSortFloatingIP,
+	SortFields:         []string{"id", "created"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.FloatingIP, error) {
 		opts := hcloud.FloatingIPListOpts{ListOpts: listOpts}
