@@ -21,6 +21,7 @@ var ListCmd = &base.ListCmd[*hcloud.Firewall, schema.Firewall]{
 	JSONKeyGetByName:   "firewalls",
 	DefaultColumns:     []string{"id", "name", "rules_count", "applied_to_count", "age"},
 	SortOption:         config.OptionSortFirewall,
+	SortFields:         []string{"id", "name", "created"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.Firewall, error) {
 		opts := hcloud.FirewallListOpts{ListOpts: listOpts}

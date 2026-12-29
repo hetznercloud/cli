@@ -20,6 +20,7 @@ var ListCmd = &base.ListCmd[*hcloud.SSHKey, schema.SSHKey]{
 	JSONKeyGetByName:   "ssh_keys",
 	DefaultColumns:     []string{"id", "name", "fingerprint", "age"},
 	SortOption:         config.OptionSortSSHKey,
+	SortFields:         []string{"id", "name"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.SSHKey, error) {
 		opts := hcloud.SSHKeyListOpts{ListOpts: listOpts}

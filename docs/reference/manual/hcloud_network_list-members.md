@@ -28,7 +28,7 @@ hcloud network list-members [options] <network>
   -h, --help[=true|false]    help for list-members
   -o, --output stringArray   output options: noheader|columns=...|json|yaml
   -l, --selector string      Selector to filter by labels
-  -s, --sort strings         Determine the sorting of the result
+  -s, --sort strings         Determine the sorting of the result. Allowed fields: id, type, status, ip, each optionally followed by :asc or :desc
       --status strings       Only Members with one of these statuses are displayed
       --subnet strings       Only Members attached to one of these subnets are displayed
       --type strings         Only Members with one of these types are displayed

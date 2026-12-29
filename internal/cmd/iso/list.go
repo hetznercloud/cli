@@ -23,6 +23,7 @@ var ListCmd = &base.ListCmd[*hcloud.ISO, schema.ISO]{
 	JSONKeyGetByName:   "isos",
 	DefaultColumns:     []string{"id", "name", "description", "type", "architecture"},
 	SortOption:         config.OptionSortISO,
+	SortFields:         []string{"id", "name"},
 
 	AdditionalFlags: func(cmd *cobra.Command, _ hcapi2.Client) {
 		cmd.Flags().StringSlice("architecture", []string{}, "Only show Images of given architecture: x86|arm")

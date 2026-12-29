@@ -21,6 +21,7 @@ var ListCmd = &base.ListCmd[*hcloud.PlacementGroup, schema.PlacementGroup]{
 	JSONKeyGetByName:   "placement_groups",
 	DefaultColumns:     []string{"id", "name", "servers", "type", "age"},
 	SortOption:         config.OptionSortPlacementGroup,
+	SortFields:         []string{"id", "name", "created"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.PlacementGroup, error) {
 		opts := hcloud.PlacementGroupListOpts{ListOpts: listOpts}

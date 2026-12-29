@@ -25,6 +25,7 @@ var ListCmd = &base.ListCmd[*hcloud.Image, schema.Image]{
 	JSONKeyGetByName:   "images",
 	DefaultColumns:     []string{"id", "type", "name", "description", "architecture", "image_size", "disk_size", "created", "deprecated"},
 	SortOption:         config.OptionSortImage,
+	SortFields:         []string{"id", "name", "created"},
 
 	AdditionalFlags: func(cmd *cobra.Command, _ hcapi2.Client) {
 		cmd.Flags().StringSliceP("type", "t", []string{}, "Only show Images of given type: system|app|snapshot|backup")

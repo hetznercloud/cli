@@ -30,6 +30,7 @@ var ListCmd = base.ListCmd[*hcloud.StorageBoxSubaccount, schema.StorageBoxSubacc
 
 	PositionalArgumentOverride: []string{"storage-box"},
 	SortOption:                 config.OptionSortStorageBoxSubaccount,
+	SortFields:                 []string{"id", "created"},
 
 	FetchWithArgs: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string, args []string) ([]*hcloud.StorageBoxSubaccount, error) {
 		storageBoxIDOrName := args[0]

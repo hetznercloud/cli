@@ -29,7 +29,7 @@ hcloud zone rrset list [options] <zone>
   -h, --help[=true|false]    help for list
   -o, --output stringArray   output options: noheader|columns=...|json|yaml
   -l, --selector string      Selector to filter by labels
-  -s, --sort strings         Determine the sorting of the result
+  -s, --sort strings         Determine the sorting of the result. Allowed fields: id, name, created, each optionally followed by :asc or :desc
       --type strings         Only Zone RRSets with one of these types are displayed
 ```
 

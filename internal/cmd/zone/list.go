@@ -26,6 +26,7 @@ var ListCmd = &base.ListCmd[*hcloud.Zone, schema.Zone]{
 	JSONKeyGetByName:   "zones",
 	DefaultColumns:     []string{"id", "name", "status", "mode", "record_count", "age"},
 	SortOption:         config.OptionSortZone,
+	SortFields:         []string{"id", "name", "created"},
 
 	AdditionalFlags: func(cmd *cobra.Command, _ hcapi2.Client) {
 		cmd.Flags().String("mode", "", "Only Zones with this mode are displayed")

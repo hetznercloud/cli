@@ -20,6 +20,7 @@ var ListCmd = &base.ListCmd[*hcloud.Datacenter, schema.Datacenter]{
 	JSONKeyGetByName:   "datacenters",
 	DefaultColumns:     []string{"id", "name", "description", "location"},
 	SortOption:         config.OptionSortDatacenter,
+	SortFields:         []string{"id", "name"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.Datacenter, error) {
 		opts := hcloud.DatacenterListOpts{ListOpts: listOpts}

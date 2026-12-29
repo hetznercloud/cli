@@ -24,6 +24,7 @@ var ListCmd = &base.ListCmd[*hcloud.PrimaryIP, schema.PrimaryIP]{
 	JSONKeyGetByName:   "primary_ips",
 	DefaultColumns:     []string{"id", "type", "name", "ip", "assignee", "dns", "auto_delete", "age"},
 	SortOption:         config.OptionSortPrimaryIP,
+	SortFields:         []string{"id", "created"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.PrimaryIP, error) {
 		opts := hcloud.PrimaryIPListOpts{ListOpts: listOpts}

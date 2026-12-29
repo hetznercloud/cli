@@ -17,6 +17,7 @@ var ListCmd = base.ListCmd[*hcloud.Location, schema.Location]{
 	JSONKeyGetByName:   "locations",
 	DefaultColumns:     []string{"id", "name", "description", "network_zone", "country", "city"},
 	SortOption:         config.OptionSortLocation,
+	SortFields:         []string{"id", "name"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.Location, error) {
 		opts := hcloud.LocationListOpts{ListOpts: listOpts}

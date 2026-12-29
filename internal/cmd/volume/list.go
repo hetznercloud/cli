@@ -22,6 +22,7 @@ var ListCmd = &base.ListCmd[*hcloud.Volume, schema.Volume]{
 	JSONKeyGetByName:   "volumes",
 	DefaultColumns:     []string{"id", "name", "size", "server", "location", "age"},
 	SortOption:         config.OptionSortVolume,
+	SortFields:         []string{"id", "name", "created"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.Volume, error) {
 		opts := hcloud.VolumeListOpts{ListOpts: listOpts}

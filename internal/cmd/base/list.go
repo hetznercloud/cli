@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -33,7 +34,9 @@ type Listable interface {
 // T is the type of the resource that is listed, e.g. *hcloud.Server
 // S is the type of the schema that is returned, e.g. schema.Server
 type ListCmd[T any, S any] struct {
-	SortOption         *config.Option[[]string]
+	SortOption *config.Option[[]string]
+	// SortFields are the values the API accepts for sorting, each optionally suffixed with :asc or :desc.
+	SortFields         []string
 	ResourceNamePlural string // e.g. "Servers"
 	JSONKeyGetByName   string // e.g. "Servers"
 	DefaultColumns     []string
@@ -99,11 +102,26 @@ func (lc *ListCmd[T, S]) CobraCommand(s state.State) *cobra.Command {
 	if lc.AdditionalFlags != nil {
 		lc.AdditionalFlags(cmd, s.Client())
 	}
-	cmd.Flags().StringSliceP("sort", "s", []string{}, "Determine the sorting of the result")
+	sortUsage := "Determine the sorting of the result"
+	if len(lc.SortFields) > 0 {
+		sortUsage += fmt.Sprintf(". Allowed fields: %s, each optionally followed by :asc or :desc", strings.Join(lc.SortFields, ", "))
+	}
+	cmd.Flags().StringSliceP("sort", "s", []string{}, sortUsage)
+	if len(lc.SortFields) > 0 {
+		_ = cmd.RegisterFlagCompletionFunc("sort", cmpl.SuggestCandidates(sortValues(lc.SortFields)...))
+	}
 	if lc.Configure != nil {
 		cmd = lc.Configure(s, cmd)
 	}
 	return cmd
+}
+
+func sortValues(fields []string) []string {
+	values := make([]string, 0, 3*len(fields))
+	for _, field := range fields {
+		values = append(values, field, field+":asc", field+":desc")
+	}
+	return values
 }
 
 // Run executes a list command

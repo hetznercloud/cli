@@ -26,6 +26,7 @@ var ListCmd = &base.ListCmd[*hcloud.ZoneRRSet, schema.ZoneRRSet]{
 
 	DefaultColumns: []string{"name", "type", "records"},
 	SortOption:     config.OptionSortZoneRRSet,
+	SortFields:     []string{"id", "name", "created"},
 
 	AdditionalFlags: func(cmd *cobra.Command, _ hcapi2.Client) {
 		cmd.Flags().StringSlice("type", nil, "Only Zone RRSets with one of these types are displayed")

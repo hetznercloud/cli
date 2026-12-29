@@ -21,6 +21,7 @@ var ListCmd = &base.ListCmd[*hcloud.Certificate, schema.Certificate]{
 	JSONKeyGetByName:   "certificates",
 	DefaultColumns:     []string{"id", "name", "type", "domain_names", "not_valid_after", "age"},
 	SortOption:         config.OptionSortCertificate,
+	SortFields:         []string{"id", "name", "created"},
 
 	Fetch: func(s state.State, _ *pflag.FlagSet, listOpts hcloud.ListOpts, sorts []string) ([]*hcloud.Certificate, error) {
 		opts := hcloud.CertificateListOpts{ListOpts: listOpts}
