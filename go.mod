@@ -1,6 +1,6 @@
 module github.com/hetznercloud/cli
 
-go 1.26.10
+go 1.26.12
 
 toolchain go1.27.5
 
@@ -20,7 +20,7 @@ require (
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
 	github.com/swaggest/assertjson v1.10.0
-	github.com/tenthirtyam/go-vnc v1.0.2
+	github.com/tenthirtyam/go-vnc v1.0.3
 	go.uber.org/mock v0.6.0
 	golang.org/x/crypto v0.62.0
 	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e
