@@ -30,7 +30,7 @@ func TestChangeType(t *testing.T) {
 		Return(sbt, nil, nil)
 	fx.Client.StorageBoxClient.EXPECT().
 		ChangeType(gomock.Any(), sb, hcloud.StorageBoxChangeTypeOpts{
-			StorageBoxType: sbt,
+			StorageBoxType: &hcloud.StorageBoxType{Name: "bx21"},
 		}).
 		Return(&hcloud.Action{ID: 789}, nil, nil)
 	fx.ActionWaiter.EXPECT().

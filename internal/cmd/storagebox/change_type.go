@@ -51,8 +51,9 @@ Please note that it is not possible to downgrade to a Storage Box Type that offe
 			cmd.Print(warningDeprecatedStorageBoxType(storageBoxType))
 		}
 
+		// The API only accepts the Storage Box Type name here, not its ID.
 		opts := hcloud.StorageBoxChangeTypeOpts{
-			StorageBoxType: storageBoxType,
+			StorageBoxType: &hcloud.StorageBoxType{Name: storageBoxType.Name},
 		}
 		action, _, err := s.Client().StorageBox().ChangeType(s, storageBox, opts)
 		if err != nil {
