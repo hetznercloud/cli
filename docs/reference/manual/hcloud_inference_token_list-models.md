@@ -41,7 +41,6 @@ hcloud inference token list-models [options] <token>
   -h, --help[=true|false]    help for list-models
   -o, --output stringArray   output options: noheader|columns=...|json|yaml
   -l, --selector string      Selector to filter by labels
-  -s, --sort strings         Determine the sorting of the result
 ```
 
 ### Options inherited from parent commands
